@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Page</title>
+<script>
+    function load_sub_category() {
+        var category_id = document.getElementById('category_id');
+        var subcategory_id = document.getElementById('subcategory_id');
+        subcategory_id.innerHTML = '';
+
+        var ajax = new XMLHttpRequest();
+
+        ajax.open("get","load_subcategory?category_id="+category_id.value , true)
+
+        ajax.onreadystatechange = function () {
+            if (ajax.readyState===4){
+                var jsn = JSON.parse(ajax.responseText);
+
+                for( var i = 0; i < jsn.length; i++){
+                    var opt = document.createElement('option');
+                    opt.value = jsn[i].subcategory_id;
+                    opt.text = jsn[i].subcategory_name;
+                    subcategory_id.options.add(opt);
+                }
+            }
+            
+        };
+        ajax.send()
+
+    }
+</script>
+</head>
+<body>
+
+<form style="text-align: center" method="post" enctype="multipart/form-data" action="/addProduct">
+
+     <label for="category_id"> Category</label>
+    <select id="category_id" name="category_id" onchange="load_sub_category()" required>
+        {% for category in category_list %}
+            <option value="{{ category.category_id }}">{{ category.category_name }}</option>
+        {% endfor %}
+    </select><br><br>
+
+
+Sub Category Name:<label for="subcategory_id" ></label><select id="subcategory_id" name="subcategory_id" >
+    <option selected disabled> Sub category</option>
+</select>
+<br><br>
+
+
+Product Name : <label for="product_name"></label>
+<input type="text" id="product_name" name="product_name"><br><br>
+
+Product Description : <label for="product_description"></label>
+<input type="text" id="product_description" name="product_description"><br><br>
+
+Product Price : <label for="product_price"></label>
+<input type="number" id="product_price" name="product_price"><br><br>
+
+Product Quantity : <label for="product_quantity"></label>
+<input type="number" id="product_quantity" name="product_quantity"><br><br>
+
+Product Image : <label for="product_image"></label>
+<input type="file" id="product_image" name="product_image" accept="image/png,image/jpeg"><br><br>
+
+<button type="submit">Submit</button>
+</form>
+
+</body>
+</html>

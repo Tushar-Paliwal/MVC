@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Product</title>
+<script>
+    {#var currentSubcategoryId = {{ product_vo.product_subcategory_id }}.value;#}
+    function loadSubCategory() {
+        categoryId = document.getElementById('category_id');
+        sub_category = document.getElementById('subcategory_id');
+        sub_category.innerHTML = '';
+
+        var ajax = new XMLHttpRequest();
+
+        ajax.open("get","/get_subcategories?category_id=" + categoryId.value,true)
+
+        ajax.onreadystatechange = function () {
+            if(ajax.readyState===4){
+                var jsn =JSON.parse(ajax.responseText);
+
+                for (var i=0;i<jsn.length;i++){
+                    var opt = document.createElement("option");
+                    opt.value = jsn[i].subcategory_id;
+                    opt.text = jsn[i].subcategory_name;
+                    {#if(parseInt(jsn[i].subcategory_id) === parseInt(currentSubcategoryId)){#}
+                    {#    opt.selected=true;#}
+
+                    sub_category.options.add(opt);
+                }
+            }
+        };
+        ajax.send();
+    }
+</script>
+</head>
+<body>
+<form action="/updateProduct" method="post">
+
+
+<label for="category_id">Category</label>
+    <select id="category_id" name="category_id" onchange="loadSubCategory()">
+        {% for category in category_list %}
+        <option value="{{ category.category_id }}"
+            {% if product_vo.product_category_id == category.category_id %} selected {% endif %}>
+        {{ category.category_name }}
+        </option>
+        {% endfor %}
+    </select>
+
+<br>
+<br>
+
+<label for="subcategory_id">Sub category</label>
+    <select id="subcategory_id" name="subcategory_id">
+        <option selected disabled>Select Sub category</option>
+    </select>
+
+<br><br>
+
+{#INPUT FOR PRODUCT#}
+<input type="hidden" name="product_id" value="{{ product_vo.product_id }}">
+
+Product Name : <label for="product_name"></label>
+<input type="text" id="product_name" name="product_name" value="{{ product_vo.product_name }}"><br><br>
+
+Product Description : <label for="product_description"></label>
+<input type="text" id="product_description" name="product_description" value="{{ product_vo.product_description }}"><br><br>
+
+Product Price : <label for="product_price"></label>
+<input type="number" id="product_price" name="product_price" value="{{ product_vo.product_price }}"><br><br>
+
+Product Quantity : <label for="product_quantity"></label>
+<input type="number" id="product_quantity" name="product_quantity" value="{{ product_vo.product_quantity }}"><br><br>
+
+<button type="submit">Submit</button>
+
+
+<label></label>
+</form>
+</body>
+</html>

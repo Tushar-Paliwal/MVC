@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Sub Category</title>
+     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<table border="1">
+    <tr>
+        <th>Sub Category Name </th>
+        <th>Sub Category Description</th>
+        <th>Category Name</th>
+        <th colspan="2">Action</th>
+    </tr>
+    {% for sub in subcategory_list %}
+        <tr>
+        <td>{{ sub[0].subcategory_name }}</td>
+        <td>{{ sub[0].subcategory_description }}</td>
+        <td>{{ sub[1].category_name }}</td>
+        <td><a href="{{url_for('deleteSubCategory',subcategory_id= sub[0].subcategory_id) }}">Delete</a></td>
+{#        <td><a href="/editSubCategory?subcategory_id={{ sub.subcategory_id }}">Update</a></td>#}
+        <td><a href="{{url_for('editSubCategory',subcategory_id= sub[0].subcategory_id) }}">Update</a></td>
+        </tr>
+    {% endfor %}
+
+
+</table>
+
+<h1><a href="/">Home Page</a></h1>
+</body>
+</html>

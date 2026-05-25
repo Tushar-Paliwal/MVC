@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Product</title>
+     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+<body>
+
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    {% for message in messages %}
+      <p>{{ message }}</p>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+
+
+<table>
+<tr>
+    <th>Category Name</th>
+    <th>Sub Category Name</th>
+    <th>Product Name</th>
+    <th colspan="2">Action</th>
+</tr>
+{% for i in product_list %}
+    <tr>
+    <td>{{ i[0].category_name }}</td>
+    <td>{{ i[1].subcategory_name }}</td>
+    <td>{{ i[2].product_name }}</td>
+        <td>
+            {% if i[2].product_image %}
+            <a href="{{ url_for('static',filename='product/' + i[2].product_image) }}" >
+            View Image</a><br>
+                <a href="{{url_for('productImage',product_id=i[2].product_id,action='delete' )}}" >Delete |</a>
+                <a href="{{url_for('productImage',product_id=i[2].product_id,action='edit' )}}" >edit</a>
+            {% else %}
+            No Image
+                <a href="{{url_for('productImage',product_id=i[2].product_id,action='edit' )}}" >add</a>
+            {% endif %}
+        </td>
+    <td><a href="/deleteProduct?product_id={{ i[2].product_id }}">Delete | </a>
+    <a href="/editProduct?product_id={{ i[2].product_id }}">Update</a></td>
+    </tr>
+
+{% endfor %}
+</table><br><br>
+<h2><a href="/">Home Page</a></h2><br>
+<h2><a href="/load_category">Add Product</a></h2>
+</body>
+
+</html>

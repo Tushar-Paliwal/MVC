@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Product Image</title>
+    <style>
+        .center {
+    margin: 20vh 30vh 30vh 30vh;
+}
+
+    </style>
+</head>
+<body>
+<form action="{{ url_for('productImage',product_id=product_vo.product_id,action='update') }}" method="post" enctype="multipart/form-data"
+class="center">
+
+{#    <input type="hidden" name="product_id" value="{{ product_vo.product_id }}">#}
+{#    <table class="center-table" border="1"><td>#}
+    <label for="product_image"></label>
+    <input type="file" id="product_image" name="product_image" required><br>
+    <br>
+    <input type="submit" value="Update Image">
+{#    </td></table>#}
+</form>
+</body>
+</html>
